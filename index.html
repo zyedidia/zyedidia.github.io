@@ -37,6 +37,13 @@
             hr {
                 clear: both;
             }
+            .me {
+                transition: transform 0.15s ease-out;
+                will-change: transform;
+            }
+            .me.resting {
+                transition: transform 0.5s ease;
+            }
             .projects {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
@@ -59,7 +66,7 @@
         <span style="vertical-align:10px">
             <br>
         </span>
-        <img src="about/me_2026.jpg" height="300">
+        <img src="about/me_2026.jpg" height="300" class="me">
         <font size=4>
             Hello! I'm a 6th year computer science PhD student at Stanford interested in computer systems, security, compilers, and hardware. I'm advised by <a href="https://www.scs.stanford.edu/~dm">David Mazières</a>, and I'm a member of the <a href="https://www.scs.stanford.edu/">Secure Computer Systems Group</a>. My goal is to make computer systems secure and to make exciting software while doing that. It is now more critical than ever for our systems to be truly secure. I believe the path to that involves (1) vastly reducing the amount of code that needs to be trusted, and (2) formal methods for raising assurance in the remaining trusted components.<br><br><br>
             <!-- <a href="projects.html">Projects (detailed)</a><br> -->
@@ -170,6 +177,28 @@
             </tr><tr valign=top>
         </table>
         <hr>
+        <script>
+            (function () {
+                const me = document.querySelector('.me');
+                if (!me || !matchMedia('(hover: hover)').matches ||
+                    matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return;
+                }
+                const maxTilt = 14;
+                me.addEventListener('mousemove', function (e) {
+                    const r = me.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    me.classList.remove('resting');
+                    me.style.transform = 'perspective(800px) rotateX(' + (-y * maxTilt) +
+                        'deg) rotateY(' + (x * maxTilt) + 'deg)';
+                });
+                me.addEventListener('mouseleave', function () {
+                    me.classList.add('resting');
+                    me.style.transform = '';
+                });
+            })();
+        </script>
         <script data-goatcounter="https://18947513.goatcounter.com/count" src="data/count.js"></script>
     </body>
 </html>
